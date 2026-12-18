@@ -208,7 +208,6 @@ I used ChatGPT (OpenAI) to help me build my FitStreak project.
 
 ChatGPT helped me with:
 - Project planning
-- HTML, CSS and JavaScript code
 - Finding and fixing errors
 - Improving the website design
 - Writing project documentation
