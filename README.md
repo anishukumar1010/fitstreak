@@ -202,3 +202,6 @@ FitStreak encourages students to move more, monitor their physical activity, and
 **Small steps. Strong habits. Better health.**
 
 Made with ❤️ for Ignite AI Buildathon 2026.
+AI Assistance
+
+ChatGPT (OpenAI): Used for project planning, generating and improving HTML, CSS, and JavaScript code, debugging assistance, and preparing project documentation.
