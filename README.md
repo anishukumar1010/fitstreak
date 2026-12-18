@@ -202,6 +202,23 @@ FitStreak encourages students to move more, monitor their physical activity, and
 **Small steps. Strong habits. Better health.**
 
 Made with ❤️ for Ignite AI Buildathon 2026.
-AI Assistance
+## AI Tools Used
 
-ChatGPT (OpenAI): Used for project planning, generating and improving HTML, CSS, and JavaScript code, debugging assistance, and preparing project documentation.
+I used ChatGPT (OpenAI) to help me build my FitStreak project.
+
+ChatGPT helped me with:
+- Project planning
+- HTML, CSS and JavaScript code
+- Finding and fixing errors
+- Improving the website design
+- Writing project documentation
+
+## Development Tools
+- Visual Studio Code
+- Live Server
+- Google Chrome
+- GitHub
+- GitHub Pages
+- Chart.js
+
+I used AI as an assistant and worked on developing my project.
