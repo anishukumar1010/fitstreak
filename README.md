@@ -215,7 +215,6 @@ ChatGPT helped me with:
 
 ## Development Tools
 - Visual Studio Code
-- Live Server
 - Google Chrome
 - GitHub
 - GitHub Pages
