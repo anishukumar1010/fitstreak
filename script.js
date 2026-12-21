@@ -1,5 +1,4 @@
-
-"use strict";
+isi me add kardo "use strict";
 
 const $ = id => document.getElementById(id);
 
@@ -59,10 +58,9 @@ function saveActivities() {
 }
 
 function showMessage(message, type="success") {
-    const box = $("formMessage");
-    if (!box) return;
-    box.textContent = message;
-    box.style.color = type === "error" ? "#dc3545" : "#19a879";
+    $("formMessage").textContent = message;
+    $("formMessage").style.color =
+        type === "error" ? "#dc3545" : "#19a879";
 }
 
 function getWeeklyActivities() {
@@ -322,7 +320,7 @@ $("saveGoalBtn").addEventListener("click",()=>{
     showMessage("Weekly goal saved!");
 });
 
-// FITNESS COACH
+// AI FITNESS COACH
 function updateFitnessCoach() {
     const box = $("coachAdvice");
     if (!box) return;
@@ -419,71 +417,30 @@ function resetTimer() {
     updateTimer();
 }
 
-// FIXED SAVE SESSION
 function saveTimerSession() {
-    // Sabse pehle timer ko rok do
-    if (running) {
-        elapsed = timerSeconds();
-        running = false;
-        startedAt = null;
-        clearInterval(timerInterval);
-        timerInterval = null;
-    }
+    const minutes = Math.floor(timerSeconds()/60);
+    if (minutes<1) return;
 
-    updateTimer();
-
-    const minutes = Math.floor(elapsed / 60);
-
-    if (minutes < 1) {
-        $("timerMessage").textContent =
-            "Please complete at least 1 minute before saving.";
-        return;
-    }
-
-    const ratingInput = prompt("Rate your energy from 1 to 5:", "3");
-
-    if (ratingInput === null) {
-        $("timerMessage").textContent =
-            "Save cancelled. Timer is paused. You can save again.";
-        return;
-    }
-
-    const energy = Number(ratingInput);
-
-    if (!Number.isInteger(energy) || energy < 1 || energy > 5) {
+    const energy = Number(prompt("Rate your energy from 1 to 5:", "3"));
+    if (!Number.isInteger(energy) || energy<1 || energy>5) {
         alert("Enter an energy rating from 1 to 5.");
-        $("timerMessage").textContent =
-            "Invalid rating. Timer is paused.";
         return;
     }
 
-    const newActivity = {
-        id: typeof crypto !== "undefined" && crypto.randomUUID
-            ? crypto.randomUUID()
-            : Date.now().toString(),
-        date: today(),
-        activity: $("timerActivityType").value,
-        minutes: Math.min(minutes, 1440),
-        energy: energy
-    };
+    activities.push({
+        id: typeof crypto!=="undefined" && crypto.randomUUID
+            ? crypto.randomUUID() : Date.now().toString(),
+        date:today(),
+        activity:$("timerActivityType").value,
+        minutes:Math.min(minutes,1440),
+        energy
+    });
 
-    activities.push(newActivity);
-
-    if (!saveActivities()) {
-        activities.pop();
-        $("timerMessage").textContent =
-            "Could not save workout. Timer is paused; try again.";
-        return;
-    }
-
+    if (!saveActivities()) return;
     renderHistory();
     updateDashboard();
-
     resetTimer();
-
-    $("timerMessage").textContent =
-        "Workout saved successfully to Activity History!";
-    showMessage("Workout saved successfully!");
+    $("timerMessage").textContent = "Workout saved to Activity History!";
 }
 
 $("timerStartBtn").addEventListener("click",startTimer);
