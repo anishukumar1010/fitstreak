@@ -1,222 +1,106 @@
 
-# ⚡ FitStreak – Fitness & Activity Tracker
+# ⚡ FitStreak – Smart Fitness & Activity Tracker
 
-### Ignite AI Buildathon 2026 | Problem Statement 05
+### Move More. Feel Better. Stay Consistent.
 
-**Move More. Feel Better. Stay Consistent.**
+FitStreak is a smart fitness and activity tracking website designed to help students build healthy habits, monitor daily activities, and achieve their fitness goals.
 
-FitStreak is a simple, responsive, browser-based fitness and activity tracking application designed to help students build healthy habits and stay physically active.
+## 🚀 All Features
 
-Students can record their daily physical activities, monitor their weekly progress, set fitness goals, and receive smart activity reminders.
+### 1. 📊 Fitness Dashboard
+- Total Active Minutes
+- Weekly Activity Overview
+- Active Days Tracking
+- Current Streak
+- Weekly Goal Progress
+- Activity Breakdown Chart
 
----
+### 2. ➕ Activity Management
+- Add Daily Activities
+- Select Activity Type
+- Record Active Minutes
+- Track Energy Levels
+- Save Activity Records
 
-## 🎯 Problem Statement
+### 3. 📋 Activity History
+- View All Activities
+- Search Activities
+- Filter by Activity Category
+- Filter by Date
+- Edit Activity Records
+- Delete Activity Records
 
-Students spend long hours at school, tuition classes, and in front of screens. They may not realize how little physical activity they get each day.
+### 4. 🎯 Weekly Fitness Goals
+- Set Weekly Activity Goals
+- Track Goal Progress
+- View Completed Minutes
+- Get Goal Completion Updates
 
-FitStreak helps students make their daily movement visible and encourages consistent physical activity through an easy-to-use dashboard.
+### 5. 🔔 Smart Activity Alerts
+- Activity Reminders
+- Weekly Goal Notifications
+- Consistency Encouragement
+- Helpful Fitness Suggestions
 
----
+### 6. 🤖 AI Fitness Coach
+- Personalized Fitness Suggestions
+- Activity-Based Recommendations
+- Weekly Goal Guidance
+- Energy-Level-Based Suggestions
+- Smart Activity Motivation
 
-## ✨ Features
+Note: The current Fitness Coach uses rule-based logic in the browser. It is not connected to an external generative AI model.
 
-### F1 – Add Activity
-- Record activity date.
-- Select activity type.
-- Enter active minutes.
-- Rate energy after activity.
-- Validate required fields and invalid values.
+### 7. ⏱️ Workout Timer
+- Start Workout Timer
+- Pause Timer
+- Resume Timer
+- Reset Timer
+- Track Workout Duration
+- Save Workout Sessions to Activity History
 
-### F2 – Saved History
-- View all saved activities.
-- Automatically display newest records first.
-- Store records using browser Local Storage.
-- Preserve records after browser refresh.
+### 8. 🏅 Milestone Badges
+- First Activity Badge
+- 60 Minutes Achievement
+- 150 Minutes Achievement
+- 300 Minutes Achievement
+- 3-Day Streak Badge
+- 5-Day Streak Badge
 
-### F3 – Edit and Delete
-- Edit existing activity records.
-- Delete unwanted records.
-- Automatically refresh dashboard statistics.
+### 9. 💾 Data Storage
+- Save Activities in Browser
+- Store Weekly Fitness Goals
+- Maintain Activity History Using Local Storage
 
-### F4 – Search and Filter
-- Search activities by name.
-- Filter by activity category.
-- Filter records using start and end dates.
-
-### F5 – Goal and Dashboard
-- Set a weekly active-minutes target.
-- View total active minutes.
-- View number of active days.
-- View weekly goal progress.
-- View activity breakdown chart.
-
-### F6 – Smart Alerts
-- Detect three or more days without logged activity.
-- Calculate remaining minutes to reach the weekly goal.
-- Update reminders automatically when activity data changes.
-
----
-
-## 🌟 Bonus Features
-
-- Daily activity streak counter.
-- Energy level tracking.
-- Interactive activity chart.
-- Responsive dashboard.
-
----
+### 10. 📱 Responsive Design
+- Mobile-Friendly Interface
+- Desktop Support
+- Tablet Support
+- Simple and User-Friendly Design
 
 ## 🛠️ Technologies Used
 
-| Technology | Purpose |
-|---|---|
-| HTML5 | Application structure |
-| CSS3 | Responsive design |
-| JavaScript | Application logic |
-| Local Storage | Browser data storage |
-| Chart.js | Activity visualization |
-| Google Fonts | Typography |
-| VS Code | Code editor |
-| Live Server | Local development and testing |
+- HTML5
+- CSS3
+- JavaScript
+- Chart.js
+- Browser Local Storage
 
----
+## 📂 Project Structure
 
-## 📁 Project Structure
-
+```text
 FitStreak/
 │
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md
+└── README.md 
+Our project, FitStreak, uses JavaScript-based rule-driven intelligence to provide personalized fitness suggestions.
 
----
+The Fitness Coach analyzes users' activity history, weekly fitness goals, and energy ratings to generate helpful recommendations.
 
-## 🚀 How to Run
+We have used HTML, CSS, JavaScript, and Chart.js to build the application and chatgpt for making this
 
-1. Download or clone this repository.
-2. Open the FitStreak folder in Visual Studio Code.
-3. Install the Live Server extension.
-4. Right-click index.html.
-5. Select Open with Live Server.
-6. The application will open in your browser.
+Currently, FitStreak does not use an external generative AI model or AI API. Our smart coaching system works using predefined rules and user activity data.
 
-An internet connection is required to load Chart.js from its CDN and Google Fonts.
-
----
-
-## 💾 Data Storage
-
-FitStreak uses browser Local Storage to save:
-
-- Activity records
-- Weekly fitness goal
-
-No login, account, or backend server is required.
-
-Data is stored locally in the browser used to access the application.
-
----
-
-## 📱 Responsive Design
-
-FitStreak is designed to work on:
-
-- Desktop computers
-- Laptops
-- Tablets
-- Mobile phones
-
----
-
-## 🔒 Privacy
-
-- No login required.
-- No personal information required.
-- No backend database.
-- Fictional sample data can be used for demonstration.
-
----
-
-## 🧪 Testing
-
-The application should be tested for:
-
-- Adding new activities.
-- Editing and deleting records.
-- Refresh persistence.
-- Search and date filtering.
-- Weekly goal calculations.
-- Activity chart updates.
-- Inactivity alerts.
-- Invalid and impossible dates.
-- Mobile responsiveness.
-
----
-
-## 🤖 AI and Development Tools Disclosure
-
-List every tool actually used during development and submission.
-
-| Tool | Usage |
-|---|---|
-| ChatGPT (OpenAI) | Coding guidance, debugging and project planning |
-| Visual Studio Code | Code editing |
-| Live Server | Local application testing |
-| Chart.js | Charts and visualization |
-| Google Chrome | Browser testing |
-| GitHub | Source code repository |
-| Netlify | Deployment, if used |
-
-Update this list if any additional AI tools, libraries, or app builders are used.
-
----
-
-## 👨‍💻 Project Information
-
-**Project Name:** FitStreak
-
-**Buildathon:** Ignite AI Buildathon 2026
-
-**Problem Statement:** FitStreak – Fitness and Activity Tracker
-
-**Target Users:** School students from Classes 9–12
-
----
-
-## 🔮 Future Improvements
-
-- AI-powered fitness suggestions.
-- Personalized activity recommendations.
-- Workout timer.
-- More activity statistics.
-- Additional fitness milestones.
-
----
-
-## 🏁 Conclusion
-
-FitStreak encourages students to move more, monitor their physical activity, and build consistent healthy habits.
-
-**Small steps. Strong habits. Better health.**
-
-Made with ❤️ for Ignite AI Buildathon 2026.
-## AI Tools Used
-
-I used ChatGPT (OpenAI) to help me build my FitStreak project.
-
-ChatGPT helped me with:
-- Project planning
-- Finding and fixing errors
-- Improving the website design
-- Writing project documentation
-
-## Development Tools
-- Visual Studio Code
-- Google Chrome
-- GitHub
-- GitHub Pages
-- Chart.js
-
-I used AI as an assistant and worked on developing my project.
+Our future plan is to integrate an AI model to provide more advanced personalized fitness coaching.
