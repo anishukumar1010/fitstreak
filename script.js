@@ -1,3 +1,4 @@
+
 "use strict";
 
 const $ = id => document.getElementById(id);
@@ -320,7 +321,7 @@ $("saveGoalBtn").addEventListener("click",()=>{
     showMessage("Weekly goal saved!");
 });
 
-// AI FITNESS COACH
+// FITNESS COACH
 function updateFitnessCoach() {
     const box = $("coachAdvice");
     if (!box) return;
@@ -417,30 +418,88 @@ function resetTimer() {
     updateTimer();
 }
 
+// UPDATED SAVE WORKOUT FUNCTION
 function saveTimerSession() {
-    const minutes = Math.floor(timerSeconds()/60);
-    if (minutes<1) return;
 
-    const energy = Number(prompt("Rate your energy from 1 to 5:", "3"));
-    if (!Number.isInteger(energy) || energy<1 || energy>5) {
-        alert("Enter an energy rating from 1 to 5.");
+    // Timer ko pehle pause karo
+    if (running) {
+        elapsed = timerSeconds();
+        running = false;
+        startedAt = null;
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+
+    updateTimer();
+
+    // Total minutes calculate karo
+    const minutes = Math.floor(elapsed / 60);
+
+    if (minutes < 1) {
+        $("timerMessage").textContent =
+            "Please complete at least 1 minute before saving.";
         return;
     }
 
-    activities.push({
-        id: typeof crypto!=="undefined" && crypto.randomUUID
-            ? crypto.randomUUID() : Date.now().toString(),
-        date:today(),
-        activity:$("timerActivityType").value,
-        minutes:Math.min(minutes,1440),
-        energy
-    });
+    // Energy rating pucho
+    const rating = prompt(
+        "Rate your energy from 1 to 5:",
+        "3"
+    );
 
-    if (!saveActivities()) return;
+    // Cancel button dabane par
+    if (rating === null) {
+        $("timerMessage").textContent =
+            "Save cancelled. Your timer is paused.";
+        return;
+    }
+
+    const energy = Number(rating);
+
+    if (!Number.isInteger(energy) || energy < 1 || energy > 5) {
+        alert("Please enter an energy rating between 1 and 5.");
+        $("timerMessage").textContent =
+            "Invalid rating. Your workout is paused.";
+        return;
+    }
+
+    // Activity object banao
+    const newActivity = {
+        id: typeof crypto !== "undefined" && crypto.randomUUID
+            ? crypto.randomUUID()
+            : Date.now().toString(),
+
+        date: today(),
+
+        activity: $("timerActivityType").value,
+
+        minutes: Math.min(minutes, 1440),
+
+        energy: energy
+    };
+
+    // Activity add karo
+    activities.push(newActivity);
+
+    // LocalStorage mein save karo
+    if (!saveActivities()) {
+        activities.pop();
+        $("timerMessage").textContent =
+            "Workout save failed. Please try again.";
+        return;
+    }
+
+    // History aur dashboard refresh karo
     renderHistory();
     updateDashboard();
+
+    // Timer reset karo
     resetTimer();
-    $("timerMessage").textContent = "Workout saved to Activity History!";
+
+    $("timerMessage").textContent =
+        "Workout saved successfully to Activity History!";
+
+    showMessage("Workout saved successfully!");
 }
 
 $("timerStartBtn").addEventListener("click",startTimer);
