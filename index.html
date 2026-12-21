@@ -1,387 +1,186 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <meta name="description" content="FitStreak - A smart fitness and activity tracker for students.">
-
     <title>FitStreak | Fitness Activity Tracker</title>
-
-    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- CSS -->
     <link rel="stylesheet" href="style.css">
-
-    <!-- Chart.js for activity charts -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
-
 <body>
+<div class="app-container">
+    <aside class="sidebar">
+        <div class="logo"><span class="logo-icon">⚡</span><h2>FitStreak</h2></div>
+        <nav class="navigation">
+            <a href="#dashboard" class="nav-link active">🏠 Dashboard</a>
+            <a href="#add-activity" class="nav-link">➕ Add Activity</a>
+            <a href="#history" class="nav-link">📋 Activity History</a>
+            <a href="#goals" class="nav-link">🎯 My Goals</a>
+            <a href="#fitness-coach" class="nav-link">🤖 AI Coach</a>
+            <a href="#workout-timer" class="nav-link">⏱️ Timer</a>
+            <a href="#milestones" class="nav-link">🏅 Badges</a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="streak-card"><span>🔥</span><h3>Keep Moving!</h3><p>Small steps make big changes.</p></div>
+            <p class="sidebar-footer">FitStreak © 2026</p>
+        </div>
+    </aside>
 
-    <!-- MAIN CONTAINER -->
-    <div class="app-container">
+    <main class="main-content">
+        <header class="top-header">
+            <div>
+                <p class="welcome-text">WELCOME TO FITSTREAK</p>
+                <h1>Your Fitness Dashboard</h1>
+                <p class="subtitle">Track your movement. Build healthy habits.</p>
+            </div>
+            <div class="header-right">
+                <span class="today-date" id="todayDate"></span>
+                <div class="profile-avatar">🏃</div>
+            </div>
+        </header>
 
-        <!-- SIDEBAR -->
-        <aside class="sidebar">
-
-            <div class="logo">
-                <span class="logo-icon">⚡</span>
-                <h2>FitStreak</h2>
+        <section id="dashboard">
+            <div class="section-heading">
+                <div><h2>Weekly Overview</h2><p>Your activity during the last 7 days</p></div>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="stat-icon purple">⏱️</div><p>Total Active Minutes</p><h2><span id="totalMinutes">0</span></h2><small>Minutes this week</small></div>
+                <div class="stat-card"><div class="stat-icon green">📅</div><p>Active Days</p><h2><span id="activeDays">0</span></h2><small>Out of 7 days</small></div>
+                <div class="stat-card"><div class="stat-icon orange">🔥</div><p>Current Streak</p><h2><span id="currentStreak">0</span></h2><small>Consecutive active days</small></div>
+                <div class="stat-card"><div class="stat-icon blue">🎯</div><p>Weekly Goal</p><h2><span id="weeklyGoalDisplay">300</span></h2><small>Target minutes</small></div>
             </div>
 
-            <nav class="navigation">
-                <a href="#dashboard" class="nav-link active">🏠 Dashboard</a>
-                <a href="#add-activity" class="nav-link">➕ Add Activity</a>
-                <a href="#history" class="nav-link">📋 Activity History</a>
-                <a href="#goals" class="nav-link">🎯 My Goals</a>
-            </nav>
-
-            <div class="sidebar-bottom">
-                <div class="streak-card">
-                    <span>🔥</span>
-                    <h3>Keep Moving!</h3>
-                    <p>Small steps make big changes.</p>
+            <div class="dashboard-grid">
+                <div class="content-card chart-card">
+                    <div class="card-heading"><div><h3>Activity Breakdown</h3><p>Minutes by activity type</p></div></div>
+                    <div class="chart-container"><canvas id="activityChart"></canvas></div>
                 </div>
-                <p class="sidebar-footer">FitStreak © 2026</p>
+                <div class="content-card goal-card" id="goals">
+                    <h3>Weekly Goal Progress</h3><p>Keep going! You are making progress.</p>
+                    <div class="goal-progress-text"><strong id="goalProgressText">0%</strong><span>Completed</span></div>
+                    <div class="progress-track"><div class="progress-fill" id="goalProgressBar"></div></div>
+                    <div class="goal-details"><span id="goalCompleted">0 min completed</span><span id="goalTarget">300 min goal</span></div>
+                    <div class="goal-input-area">
+                        <label for="goalInput">Set Weekly Goal (Minutes)</label>
+                        <input type="number" id="goalInput" min="1" max="10000" value="300" placeholder="Enter weekly goal">
+                        <button type="button" id="saveGoalBtn">Save Goal</button>
+                    </div>
+                </div>
             </div>
 
-        </aside>
-
-
-        <!-- MAIN CONTENT -->
-        <main class="main-content">
-
-            <!-- HEADER -->
-            <header class="top-header">
-
-                <div>
-                    <p class="welcome-text">WELCOME TO FITSTREAK</p>
-                    <h1>Your Fitness Dashboard</h1>
-                    <p class="subtitle">
-                        Track your movement. Build healthy habits.
-                    </p>
-                </div>
-
-                <div class="header-right">
-                    <span class="today-date" id="todayDate"></span>
-                    <div class="profile-avatar">🏃</div>
-                </div>
-
-            </header>
-
-
-            <!-- DASHBOARD -->
-            <section id="dashboard">
-
-                <div class="section-heading">
-                    <div>
-                        <h2>Weekly Overview</h2>
-                        <p>Your activity during the last 7 days</p>
-                    </div>
-                </div>
-
-
-                <!-- STATISTICS CARDS -->
-                <div class="stats-grid">
-
-                    <div class="stat-card">
-                        <div class="stat-icon purple">⏱️</div>
-                        <p>Total Active Minutes</p>
-                        <h2><span id="totalMinutes">0</span></h2>
-                        <small>Minutes this week</small>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon green">📅</div>
-                        <p>Active Days</p>
-                        <h2><span id="activeDays">0</span></h2>
-                        <small>Out of 7 days</small>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon orange">🔥</div>
-                        <p>Current Streak</p>
-                        <h2><span id="currentStreak">0</span></h2>
-                        <small>Consecutive active days</small>
-                    </div>
-
-                    <div class="stat-card">
-                        <div class="stat-icon blue">🎯</div>
-                        <p>Weekly Goal</p>
-                        <h2><span id="weeklyGoalDisplay">300</span></h2>
-                        <small>Target minutes</small>
-                    </div>
-
-                </div>
-
-
-                <!-- CHART AND GOAL -->
-                <div class="dashboard-grid">
-
-                    <div class="content-card chart-card">
-                        <div class="card-heading">
-                            <div>
-                                <h3>Activity Breakdown</h3>
-                                <p>Minutes by activity type</p>
-                            </div>
-                        </div>
-
-                        <div class="chart-container">
-                            <canvas id="activityChart"></canvas>
-                        </div>
-                    </div>
-
-
-                    <div class="content-card goal-card" id="goals">
-
-                        <h3>Weekly Goal Progress</h3>
-                        <p>Keep going! You are making progress.</p>
-
-                        <div class="goal-progress-text">
-                            <strong id="goalProgressText">0%</strong>
-                            <span>Completed</span>
-                        </div>
-
-                        <div class="progress-track">
-                            <div class="progress-fill" id="goalProgressBar"></div>
-                        </div>
-
-                        <div class="goal-details">
-                            <span id="goalCompleted">0 min completed</span>
-                            <span id="goalTarget">300 min goal</span>
-                        </div>
-
-                        <div class="goal-input-area">
-                            <label for="goalInput">Set Weekly Goal (Minutes)</label>
-
-                            <input
-                                type="number"
-                                id="goalInput"
-                                min="1"
-                                max="10000"
-                                value="300"
-                                placeholder="Enter weekly goal"
-                            >
-
-                            <button type="button" id="saveGoalBtn">
-                                Save Goal
-                            </button>
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- SMART ALERTS -->
-                <section class="content-card alerts-section">
-
-                    <div class="card-heading">
-                        <div>
-                            <h3>🔔 Smart Activity Alerts</h3>
-                            <p>Helpful reminders based on your activity</p>
-                        </div>
-                    </div>
-
-                    <div id="smartAlerts" aria-live="polite">
-                        <div class="alert-item">
-                            <span>💡</span>
-                            <p>Your activity reminders will appear here.</p>
-                        </div>
-                    </div>
-
-                </section>
-
+            <section class="content-card alerts-section">
+                <div class="card-heading"><div><h3>🔔 Smart Activity Alerts</h3><p>Helpful reminders based on your activity</p></div></div>
+                <div id="smartAlerts" aria-live="polite"><div class="alert-item"><span>💡</span><p>Your activity reminders will appear here.</p></div></div>
             </section>
+        </section>
 
+        <section id="fitness-coach" class="content-card feature-section">
+            <div class="card-heading">
+                <div><h2>🤖 AI Fitness Coach</h2><p>Personalized rule-based guidance from your saved activity and energy data.</p></div>
+                <button type="button" class="feature-action-btn" id="refreshCoachBtn">Refresh Advice</button>
+            </div>
+            <div id="coachAdvice" class="coach-advice" aria-live="polite">Add an activity to receive your first fitness suggestion.</div>
+            <p class="feature-note">This is an in-browser smart coach, not a medical professional or a cloud AI service.</p>
+        </section>
 
-            <!-- ADD ACTIVITY -->
-            <section id="add-activity" class="content-card form-section">
-
-                <div class="card-heading">
-                    <div>
-                        <h2>➕ Add New Activity</h2>
-                        <p>Record your daily physical activities.</p>
-                    </div>
+        <section id="workout-timer" class="content-card feature-section">
+            <div class="card-heading"><div><h2>⏱️ Workout Timer</h2><p>Time a session and optionally save it to your activity history.</p></div></div>
+            <div class="timer-panel">
+                <label for="timerActivityType">Activity</label>
+                <select id="timerActivityType">
+                    <option value="Walking">🚶 Walking</option><option value="Running">🏃 Running</option>
+                    <option value="Cycling">🚴 Cycling</option><option value="Sports">⚽ Sports</option>
+                    <option value="Yoga">🧘 Yoga</option><option value="Swimming">🏊 Swimming</option>
+                    <option value="Other">✨ Other</option>
+                </select>
+                <div id="timerDisplay" class="timer-display" role="timer" aria-live="off">00:00:00</div>
+                <div class="timer-controls">
+                    <button type="button" class="primary-btn" id="timerStartBtn">Start</button>
+                    <button type="button" id="timerPauseBtn" disabled>Pause</button>
+                    <button type="button" id="timerResetBtn">Reset</button>
+                    <button type="button" class="primary-btn" id="timerSaveBtn" disabled>Save Session</button>
                 </div>
+                <p id="timerMessage" class="feature-note" role="status">Start the timer when your workout begins.</p>
+            </div>
+        </section>
 
-                <form id="activityForm">
+        <section id="milestones" class="content-card feature-section">
+            <div class="card-heading"><div><h2>🏅 Milestone Badges</h2><p>Earn achievements as you build a consistent activity habit.</p></div></div>
+            <div id="badgeGrid" class="badge-grid" aria-live="polite"></div>
+        </section>
 
-                    <div class="form-grid">
-
-                        <div class="form-group">
-                            <label for="activityDate">Activity Date *</label>
-                            <input
-                                type="date"
-                                id="activityDate"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="activityType">Activity Type *</label>
-
-                            <select id="activityType" required>
-                                <option value="">Select Activity</option>
-                                <option value="Walking">🚶 Walking</option>
-                                <option value="Running">🏃 Running</option>
-                                <option value="Cycling">🚴 Cycling</option>
-                                <option value="Sports">⚽ Sports</option>
-                                <option value="Yoga">🧘 Yoga</option>
-                                <option value="Swimming">🏊 Swimming</option>
-                                <option value="Other">✨ Other</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="activityMinutes">Active Minutes *</label>
-                            <input
-                                type="number"
-                                id="activityMinutes"
-                                min="1"
-                                max="1440"
-                                placeholder="Example: 30"
-                                required
-                            >
-                        </div>
-
-                        <div class="form-group">
-                            <label for="energyLevel">Energy After Activity *</label>
-
-                            <select id="energyLevel" required>
-                                <option value="">Select Energy Level</option>
-                                <option value="1">1 - Very Low</option>
-                                <option value="2">2 - Low</option>
-                                <option value="3">3 - Normal</option>
-                                <option value="4">4 - High</option>
-                                <option value="5">5 - Excellent</option>
-                            </select>
-                        </div>
-
-                    </div>
-
-                    <button type="submit" class="primary-btn" id="submitActivityBtn">
-                        + Save Activity
-                    </button>
-
-                    <button type="button" id="cancelEditBtn" hidden>
-                        Cancel Edit
-                    </button>
-
-                    <p id="formMessage" role="status"></p>
-
-                </form>
-
-            </section>
-
-
-            <!-- ACTIVITY HISTORY -->
-            <section id="history" class="content-card history-section">
-
-                <div class="card-heading">
-                    <div>
-                        <h2>📋 Activity History</h2>
-                        <p>View, search, edit and delete your records.</p>
-                    </div>
-                </div>
-
-
-                <!-- SEARCH AND FILTER -->
-                <div class="filter-area">
-
-                    <div class="form-group search-box">
-                        <label for="searchActivity">Search Activity</label>
-                        <input
-                            type="search"
-                            id="searchActivity"
-                            placeholder="Search walking, running..."
-                        >
-                    </div>
-
+        <section id="add-activity" class="content-card form-section">
+            <div class="card-heading"><div><h2>➕ Add New Activity</h2><p>Record your daily physical activities.</p></div></div>
+            <form id="activityForm">
+                <div class="form-grid">
+                    <div class="form-group"><label for="activityDate">Activity Date *</label><input type="date" id="activityDate" required></div>
                     <div class="form-group">
-                        <label for="filterCategory">Activity Category</label>
-                        <select id="filterCategory">
-                            <option value="all">All Activities</option>
-                            <option value="Walking">Walking</option>
-                            <option value="Running">Running</option>
-                            <option value="Cycling">Cycling</option>
-                            <option value="Sports">Sports</option>
-                            <option value="Yoga">Yoga</option>
-                            <option value="Swimming">Swimming</option>
-                            <option value="Other">Other</option>
+                        <label for="activityType">Activity Type *</label>
+                        <select id="activityType" required>
+                            <option value="">Select Activity</option><option value="Walking">🚶 Walking</option>
+                            <option value="Running">🏃 Running</option><option value="Cycling">🚴 Cycling</option>
+                            <option value="Sports">⚽ Sports</option><option value="Yoga">🧘 Yoga</option>
+                            <option value="Swimming">🏊 Swimming</option><option value="Other">✨ Other</option>
                         </select>
                     </div>
-
+                    <div class="form-group"><label for="activityMinutes">Active Minutes *</label><input type="number" id="activityMinutes" min="1" max="1440" placeholder="Example: 30" required></div>
                     <div class="form-group">
-                        <label for="filterStartDate">From Date</label>
-                        <input type="date" id="filterStartDate">
+                        <label for="energyLevel">Energy After Activity *</label>
+                        <select id="energyLevel" required>
+                            <option value="">Select Energy Level</option><option value="1">1 - Very Low</option>
+                            <option value="2">2 - Low</option><option value="3">3 - Normal</option>
+                            <option value="4">4 - High</option><option value="5">5 - Excellent</option>
+                        </select>
                     </div>
-
-                    <div class="form-group">
-                        <label for="filterEndDate">To Date</label>
-                        <input type="date" id="filterEndDate">
-                    </div>
-
-                    <button type="button" id="clearFiltersBtn">
-                        Clear Filters
-                    </button>
-
                 </div>
+                <button type="submit" class="primary-btn" id="submitActivityBtn">+ Save Activity</button>
+                <button type="button" id="cancelEditBtn" hidden>Cancel Edit</button>
+                <p id="formMessage" role="status"></p>
+            </form>
+        </section>
 
-
-                <!-- TABLE -->
-                <div class="table-container">
-
-                    <table>
-                        <thead>
-                            <tr>
-                                <th>Date</th>
-                                <th>Activity</th>
-                                <th>Minutes</th>
-                                <th>Energy</th>
-                                <th>Actions</th>
-                            </tr>
-                        </thead>
-
-                        <tbody id="activityHistory">
-                            <tr>
-                                <td colspan="5">
-                                    No activities recorded yet.
-                                </td>
-                            </tr>
-                        </tbody>
-
-                    </table>
-
+        <section id="history" class="content-card history-section">
+            <div class="card-heading"><div><h2>📋 Activity History</h2><p>View, search, edit and delete your records.</p></div></div>
+            <div class="filter-area">
+                <div class="form-group search-box"><label for="searchActivity">Search Activity</label><input type="search" id="searchActivity" placeholder="Search walking, running..."></div>
+                <div class="form-group">
+                    <label for="filterCategory">Activity Category</label>
+                    <select id="filterCategory">
+                        <option value="all">All Activities</option><option value="Walking">Walking</option>
+                        <option value="Running">Running</option><option value="Cycling">Cycling</option>
+                        <option value="Sports">Sports</option><option value="Yoga">Yoga</option>
+                        <option value="Swimming">Swimming</option><option value="Other">Other</option>
+                    </select>
                 </div>
+                <div class="form-group"><label for="filterStartDate">From Date</label><input type="date" id="filterStartDate"></div>
+                <div class="form-group"><label for="filterEndDate">To Date</label><input type="date" id="filterEndDate"></div>
+                <button type="button" id="clearFiltersBtn">Clear Filters</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead><tr><th>Date</th><th>Activity</th><th>Minutes</th><th>Energy</th><th>Actions</th></tr></thead>
+                    <tbody id="activityHistory"><tr><td colspan="5">No activities recorded yet.</td></tr></tbody>
+                </table>
+            </div>
+            <p id="historyCount">0 activities found</p>
+        </section>
 
-                <p id="historyCount">0 activities found</p>
-
-            </section>
-
-
-            <!-- FOOTER -->
-            <footer class="main-footer">
-                <h3>⚡ FitStreak</h3>
-                <p>Move More. Feel Better. Stay Consistent.</p>
-                <small>
-                    Built for Ignite AI Buildathon 2026 |
-                    Student Fitness Project
-                </small>
-            </footer>
-
-        </main>
-
-    </div>
-
-
-    <!-- JAVASCRIPT -->
-    <script src="script.js"></script>
-
+        <footer class="main-footer">
+            <h3>⚡ FitStreak</h3><p>Move More. Feel Better. Stay Consistent.</p>
+            <small>Built for Ignite AI Buildathon 2026 | Student Fitness Project</small>
+        </footer>
+    </main>
+</div>
+<script src="script.js"></script>
 </body>
 </html>
+                            
+                        
+                             
+
+         
