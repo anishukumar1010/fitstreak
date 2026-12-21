@@ -1,4 +1,4 @@
-isi me add kardo "use strict";
+"use strict";
 
 const $ = id => document.getElementById(id);
 
