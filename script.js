@@ -59,9 +59,10 @@ function saveActivities() {
 }
 
 function showMessage(message, type="success") {
-    $("formMessage").textContent = message;
-    $("formMessage").style.color =
-        type === "error" ? "#dc3545" : "#19a879";
+    const box = $("formMessage");
+    if (!box) return;
+    box.textContent = message;
+    box.style.color = type === "error" ? "#dc3545" : "#19a879";
 }
 
 function getWeeklyActivities() {
@@ -418,10 +419,9 @@ function resetTimer() {
     updateTimer();
 }
 
-// UPDATED SAVE WORKOUT FUNCTION
+// FIXED SAVE SESSION
 function saveTimerSession() {
-
-    // Timer ko pehle pause karo
+    // Sabse pehle timer ko rok do
     if (running) {
         elapsed = timerSeconds();
         running = false;
@@ -432,7 +432,6 @@ function saveTimerSession() {
 
     updateTimer();
 
-    // Total minutes calculate karo
     const minutes = Math.floor(elapsed / 60);
 
     if (minutes < 1) {
@@ -441,64 +440,49 @@ function saveTimerSession() {
         return;
     }
 
-    // Energy rating pucho
-    const rating = prompt(
-        "Rate your energy from 1 to 5:",
-        "3"
-    );
+    const ratingInput = prompt("Rate your energy from 1 to 5:", "3");
 
-    // Cancel button dabane par
-    if (rating === null) {
+    if (ratingInput === null) {
         $("timerMessage").textContent =
-            "Save cancelled. Your timer is paused.";
+            "Save cancelled. Timer is paused. You can save again.";
         return;
     }
 
-    const energy = Number(rating);
+    const energy = Number(ratingInput);
 
     if (!Number.isInteger(energy) || energy < 1 || energy > 5) {
-        alert("Please enter an energy rating between 1 and 5.");
+        alert("Enter an energy rating from 1 to 5.");
         $("timerMessage").textContent =
-            "Invalid rating. Your workout is paused.";
+            "Invalid rating. Timer is paused.";
         return;
     }
 
-    // Activity object banao
     const newActivity = {
         id: typeof crypto !== "undefined" && crypto.randomUUID
             ? crypto.randomUUID()
             : Date.now().toString(),
-
         date: today(),
-
         activity: $("timerActivityType").value,
-
         minutes: Math.min(minutes, 1440),
-
         energy: energy
     };
 
-    // Activity add karo
     activities.push(newActivity);
 
-    // LocalStorage mein save karo
     if (!saveActivities()) {
         activities.pop();
         $("timerMessage").textContent =
-            "Workout save failed. Please try again.";
+            "Could not save workout. Timer is paused; try again.";
         return;
     }
 
-    // History aur dashboard refresh karo
     renderHistory();
     updateDashboard();
 
-    // Timer reset karo
     resetTimer();
 
     $("timerMessage").textContent =
         "Workout saved successfully to Activity History!";
-
     showMessage("Workout saved successfully!");
 }
 
