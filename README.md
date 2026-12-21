@@ -1,4 +1,3 @@
-
 # ⚡ FitStreak – Smart Fitness & Activity Tracker
 
 ### Move More. Feel Better. Stay Consistent.
@@ -94,12 +93,12 @@ FitStreak/
 ├── index.html
 ├── style.css
 ├── script.js
-└── README.md 
+└── README.md
 Our project, FitStreak, uses JavaScript-based rule-driven intelligence to provide personalized fitness suggestions.
 
 The Fitness Coach analyzes users' activity history, weekly fitness goals, and energy ratings to generate helpful recommendations.
 
-We have used HTML, CSS, JavaScript, and Chart.js to build the application and chatgpt for making this
+We have used HTML, CSS, JavaScript, and Chart.js to build the application and used chatgpt for making this
 
 Currently, FitStreak does not use an external generative AI model or AI API. Our smart coaching system works using predefined rules and user activity data.
 
