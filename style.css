@@ -140,6 +140,3 @@ td{padding:15px;border-bottom:1px solid var(--border);font-size:12px;font-weight
 }
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid rgba(112,87,232,.35);outline-offset:3px}
 [hidden]{display:none!important}
-
-  
-    
